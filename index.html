@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Clara ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-rosa: #ffd1dc;
+            --pastel-crema: #fff9e6;
+            --pastel-lila: #e0d4ff;
+            --pastel-celeste: #d4f1ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--pastel-crema), var(--pastel-rosa));
+            color: #555;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 3rem;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .mensaje-principal {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+        }
+
+        .cartel {
+            margin: 40px 0;
+            padding: 20px;
+            border: 2px solid var(--pastel-lila);
+            border-radius: 15px;
+            display: inline-block;
+            font-weight: bold;
+            color: #6a5acd;
+        }
+
+        #mensaje-dinamico {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d63384;
+            min-height: 80px;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Efecto de pétalos */
+        .petal {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Botón de música */
+        #btn-musica {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: var(--pastel-lila);
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Clara, nunca olvides lo increíble que eres 💕</h1>
+        
+        <p class="mensaje-principal">
+            Esta página es un pequeño recordatorio de lo valiosa, fuerte y especial que eres. Sigue brillando y cumpliendo tus sueños, porque hay personas que se sienten orgullosas de ti.
+        </p>
+
+        <div class="cartel">
+            "Estoy orgulloso de ti, Clara 💖"
+        </div>
+
+        <h2>Un mensaje para ti 🌷</h2>
+        <div id="mensaje-dinamico">Cargando inspiración...</div>
+    </div>
+
+    <button id="btn-musica">🎵</button>
+
+    <script>
+        // Mensajes dinámicos
+        const mensajes = [
+            "Clara, eres más fuerte de lo que imaginas ✨",
+            "Nunca dudes de todo lo bueno que llevas dentro 💕",
+            "Alguien está orgulloso de la persona en la que te estás convirtiendo 🌸"
+        ];
+
+        let index = 0;
+        function cambiarMensaje() {
+            const el = document.getElementById('mensaje-dinamico');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.innerText = mensajes[index];
+                el.style.opacity = 1;
+                index = (index + 1) % mensajes.length;
+            }, 1000);
+        }
+
+        setInterval(cambiarMensaje, 300000); // 5 minutos
+        cambiarMensaje();
+
+        // Efecto de pétalos cayendo
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.innerHTML = '🌸';
+            petalo.className = 'petal';
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.body.appendChild(petalo);
+            setTimeout(() => petalo.remove(), 10000);
+        }
+        setInterval(crearPetalo, 2000);
+    </script>
+</body>
+</html>
